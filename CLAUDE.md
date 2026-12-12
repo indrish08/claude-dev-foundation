@@ -9,3 +9,7 @@ Use one Sonnet worker by default; use two only for independent substantial tasks
 Do not automatically launch workers for planning-only requests. Do not assume autonomous compaction is supported; request manual compaction only when needed.
 
 Project-specific requirements belong in docs/PLAN.md and docs/ARCHITECTURE.md. Read relevant sections on demand rather than importing all documentation into every session.
+
+## Progress tracking
+
+Opus (the primary session) owns docs/PROGRESS.md and follows the `progress-update` skill. Start each session with `session-resume`; initialise new projects with `project-init` (when PROGRESS.md is still the blank template). Update PROGRESS.md immediately after integrating `sonnet-worker` results and before requesting compaction. Prefer light updates (targeted edits); do not rewrite the whole file. Take timestamps from the system clock, never guess them.
