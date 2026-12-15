@@ -1,6 +1,6 @@
 # Dev Foundation
 
-Version: 0.2.0
+Version: 0.2.1
 
 A technology-neutral GitHub template for efficient AI-assisted development.
 
@@ -15,4 +15,4 @@ AGENTS.md contains portable policies; CLAUDE.md adds Claude-specific instruction
 
 docs/PROGRESS.md is the canonical progress file: weighted phases, a progress bar, and implemented vs verified work. It is updated continuously at defined triggers (see AGENTS.md). Only the primary agent edits it; workers report to it. Skills in .claude/skills run automatically or via /name: `project-init` (new project setup), `session-resume` (session start), `progress-update` (updates and calculation rules). These rules are instructional, not runtime-enforced; a hook could enforce them later.
 
-Git conventions: commits use the owner's identity, Conventional Commits, and descriptive branch names.
+Git conventions: commits use the owner's identity, Conventional Commits, and descriptive `type/short-kebab-description` branch names. Generated branch names (such as the `claude/<random>` branches Claude Code cloud creates) are renamed before the first commit and never pushed.

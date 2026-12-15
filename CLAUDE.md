@@ -6,6 +6,8 @@ The user selects Opus as the main model. Opus plans, decomposes tasks, makes arc
 
 Use one Sonnet worker by default; use two only for independent substantial tasks. Wait for completion before starting replacements. Do not use inherited or more expensive worker models. If explicit Sonnet delegation is unavailable, report the limitation and ask before proceeding with a different model. Do not claim the concurrency policy is a runtime-enforced cap.
 
+Claude Code cloud starts each session on a generated branch (e.g. `claude/eager-newton-nz06y4`). Rename it as AGENTS.md requires before the first commit; workers must not create branches unless told the exact name.
+
 Do not automatically launch workers for planning-only requests. Do not assume autonomous compaction is supported; request manual compaction only when needed.
 
 Project-specific requirements belong in docs/PLAN.md and docs/ARCHITECTURE.md. Read relevant sections on demand rather than importing all documentation into every session.
