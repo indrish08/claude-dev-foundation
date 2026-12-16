@@ -39,3 +39,6 @@ Run session <n> from docs/SESSIONS.md
 
 ### S1
 - <notes specific to this session>
+
+### Last session
+- README: follow the `readme-showcase` skill.
