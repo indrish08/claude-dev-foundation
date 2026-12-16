@@ -10,6 +10,8 @@ Claude Code cloud starts each session on a generated branch (e.g. `claude/eager-
 
 Do not automatically launch workers for planning-only requests. Do not assume autonomous compaction is supported; request manual compaction only when needed.
 
+Builds run as numbered sessions defined in docs/SESSIONS.md. When the user says "Run session <n>" (or `/run-session <n>`), use the `run-session` skill.
+
 Project-specific requirements belong in docs/PLAN.md and docs/ARCHITECTURE.md. Read relevant sections on demand rather than importing all documentation into every session.
 
 ## Progress tracking

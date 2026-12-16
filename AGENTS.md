@@ -2,6 +2,10 @@
 
 Quality, correctness, security and maintainability are mandatory. Prefer efficient resource use over speed. Reuse existing code and mature libraries; avoid redundant exploration, implementation and reviews.
 
+- The repository is the source of truth; chat and session memory are not. A fresh agent with only the repository must be able to continue.
+- Write decisions, scope changes and new rules agreed in conversation to docs/DECISIONS.md, docs/PLAN.md or these policies before acting on them, and always before ending a session.
+- When documentation and code or git history disagree, trust the code and history, then correct the documentation and note why.
+- Prefer a fresh session per group of batches (docs/SESSIONS.md), resumed from the repository, over one long session; use compaction only as a safety net within a batch.
 - Inspect existing work and relevant contracts before changing code. Preserve uncommitted work.
 - Plan only as much as needed; execute bounded, dependency-ordered batches.
 - Delegate only when useful. Default to one worker; never exceed two active workers without explicit user approval. No nested delegation. Maximum-resource mode requires explicit approval.
