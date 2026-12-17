@@ -7,9 +7,10 @@ Quality, correctness, security and maintainability are mandatory. Prefer efficie
 - When documentation and code or git history disagree, trust the code and history, then correct the documentation and note why.
 - Prefer a fresh session per group of batches (docs/SESSIONS.md), resumed from the repository, over one long session; use compaction only as a safety net within a batch.
 - Inspect existing work and relevant contracts before changing code. Preserve uncommitted work.
-- Plan only as much as needed; execute bounded, dependency-ordered batches.
+- Plan only as much as needed; execute bounded, dependency-ordered batches. Never guess unclear requirements: mark them `[NEEDS CLARIFICATION: question]` and ask; no batch starts while a marker remains in its scope.
+- Check every batch plan against the principles and gates in docs/ARCHITECTURE.md before delegating it; record any exception there first.
 - Delegate only when useful. Default to one worker; never exceed two active workers without explicit user approval. No nested delegation. Maximum-resource mode requires explicit approval.
-- Give workers focused scope, relevant paths, acceptance criteria and ownership. Request concise results, not transcripts.
+- Give each worker a brief: goal, files it owns, the exact files and doc sections to read, acceptance criteria and checks to run. Keep it to about 3 tasks. Request concise results, not transcripts.
 - When creating or rewriting a README, follow the `readme-showcase` skill.
 - Run targeted tests first and comprehensive verification at integration milestones. Never claim unrun checks passed.
 - docs/PROGRESS.md is the single canonical progress file; record significant decisions in docs/DECISIONS.md. Keep documentation concise.
