@@ -23,11 +23,15 @@ Run session <n> from docs/SESSIONS.md
 
 **For each batch**
 1. Create `<type>/bn-<short-name>` from the latest main branch.
-2. Implement it with at most 2 workers, as the PLAN.md batch table assigns.
-3. Verify the combined result: `<build command>`, `<lint command>`, `<test command>`. Send only failures back to a worker; at most 2 fix rounds.
-4. Update docs/PROGRESS.md, with Next action set to the next batch.
-5. Commit with Conventional Commits under the owner's identity only.
-6. Push the branch, merge it into main and push main, or open a pull request if the user prefers review. Never force-push.
+2. Check the batch: no `[NEEDS CLARIFICATION]` markers in its scope, and its plan passes the gates in docs/ARCHITECTURE.md.
+3. Implement it with at most 2 workers, as the PLAN.md batch table assigns, each with a brief (goal, owned files, exact files and doc sections to read, acceptance criteria, checks; about 3 tasks).
+4. Verify the combined result with the `test-runner` agent: `<build command>`, `<lint command>`, `<test command>`. Send only failures back to a worker; at most 2 fix rounds.
+5. If the batch changed UI, run `ui-review`; its high and medium findings use the same fix rounds.
+6. Update docs/PROGRESS.md, with Next action set to the next batch.
+7. Commit with Conventional Commits under the owner's identity only.
+8. Push the branch, merge it into main and push main, or open a pull request if the user prefers review. Never force-push.
+
+**End of session: consistency check.** One sonnet-worker compares the PLAN.md acceptance criteria for this session's batches with what was built and returns deviations only. Each deviation is either scheduled as a task in the next batch or recorded with a reason in docs/DECISIONS.md, never left only in Known issues.
 
 **Stop early** if a batch still fails after 2 fix rounds, a blocker needs the user's decision, or usage or context runs low. Commit, push and record the exact state in docs/PROGRESS.md first.
 
