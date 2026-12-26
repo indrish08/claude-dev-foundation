@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
-# PreToolUse (Bash): block commits and pushes on generated branch names.
+# PreToolUse (Bash): block commits and pushes on branches whose name breaks the AGENTS.md rule.
 input=$(cat)
 printf '%s' "$input" | grep -Eq 'git[^"]*[[:space:]](commit|push)([[:space:]]|")' || exit 0
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || exit 0
-# Generated names: prefix/<word>-<word>-<id>, e.g. claude/eager-newton-nz06y4.
-# The id must contain a digit, so names like fix/timer-reload-drift are allowed.
-if printf '%s' "$branch" | grep -Eq '^[a-z]+/[a-z]+-[a-z]+-[a-z0-9]{4,}$' &&
-   printf '%s' "${branch##*-}" | grep -q '[0-9]'; then
-  echo "Blocked: branch '$branch' has a generated name. Rename it first (git branch -m <type>/<description>), as AGENTS.md requires." >&2
+case "$branch" in main|master|HEAD) exit 0 ;; esac
+[ -f .github/scripts/check-names.sh ] || exit 0
+if ! bash .github/scripts/check-names.sh branch "$branch"; then
+  echo "Blocked: rename the branch first (git branch -m <type>/<description>)." >&2
   exit 2
 fi
 exit 0

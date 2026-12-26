@@ -10,7 +10,7 @@ Claude Code cloud starts each session on a generated branch (e.g. `claude/eager-
 
 Do not automatically launch workers for planning-only requests. Do not assume autonomous compaction is supported; request manual compaction only when needed.
 
-Project hooks in .claude/settings.json show the PROGRESS.md header at session start, block commits on generated branch names, and remind you to update PROGRESS.md after commits. If a hook blocks you, fix the cause; never bypass it.
+Project hooks in .claude/settings.json show the PROGRESS.md header at session start, block commits and pushes on invalid branch names, and remind you to update PROGRESS.md after commits. If a hook blocks you, fix the cause; never bypass it.
 
 Builds run as numbered sessions defined in docs/SESSIONS.md. When the user says "Run session <n>" (or `/run-session <n>`), use the `run-session` skill.
 

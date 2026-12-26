@@ -33,7 +33,7 @@ AGENTS.md contains portable policies; CLAUDE.md adds Claude-specific instruction
 
 docs/PROGRESS.md is the canonical progress file: weighted phases, a progress bar, and implemented vs verified work. Tasks are listed only in docs/ROADMAP.md. Both are updated continuously at defined triggers (see AGENTS.md). Only the primary agent edits them; workers report to it. Skills in .claude/skills run automatically or via /name: `project-init` (new project setup), `session-resume` (session start), `run-session` (one build session), `readme-showcase` (release README), `ui-review` (screenshot check of UI batches), `progress-update` (updates and calculation rules). These rules are instructional, not runtime-enforced; a hook could enforce them later.
 
-Git conventions: commits use the owner's identity, Conventional Commits, and descriptive `type/short-kebab-description` branch names. Generated branch names (such as the `claude/<random>` branches Claude Code cloud creates) are renamed before the first commit and never pushed.
+Git conventions: commits use the owner's identity, Conventional Commits, and descriptive `type/short-kebab-description` branch names. PR titles use `Area - Change`, with 4-6 capitalised words in the change. Generated branch names (such as the `claude/<random>` branches Claude Code cloud creates) are renamed before the first commit and never pushed.
 
 ## Quality and cost controls
 
@@ -42,4 +42,5 @@ Git conventions: commits use the owner's identity, Conventional Commits, and des
 - **Lean workers:** every worker gets a short brief naming the exact files and doc sections to read; verification runs on the cheaper `test-runner` agent.
 - **UI review:** every UI batch is screenshot-checked against docs/DESIGN-SYSTEM.md at narrow and wide sizes, light and dark.
 - **Consistency check:** each session ends by comparing PRD.md acceptance criteria with what was built.
-- **Hooks** (.claude/settings.json): show the progress header at session start, block commits on generated branch names, and remind to update PROGRESS.md after commits. They need `bash` and `git`.
+- **Hooks** (.claude/settings.json): show the progress header at session start, block commits and pushes on invalid branch names, and remind to update PROGRESS.md after commits. They need `bash` and `git`.
+- **Names check** (.github/workflows/names.yml): fails a pull request with an invalid branch name or title. To block merging, mark it as a required check in the repository settings.

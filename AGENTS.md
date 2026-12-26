@@ -22,11 +22,13 @@ Quality, correctness, security and maintainability are mandatory. Prefer efficie
 - Stop after a meaningful batch for a usage checkpoint unless the user authorizes continued batches. Never invent remaining quota.
 - Do not push, deploy, or perform destructive operations without authorization.
 - Commits, tags, PRs and release notes use only the repository owner's configured git identity. Never add AI co-author trailers, "Generated with" lines or AI-assistance mentions.
-- Use Conventional Commits (`type(scope): summary`).
+- Use Conventional Commits (`type(scope): summary`) for commits.
+- PR titles use `Area - Change`: 4-6 words in the change, every word capitalised, optional version suffix.
+  - Examples: `Timer - Keep Time After Page Reload`, `Workflow - Add Quality Gates And Hooks (v0.4.0)`.
 - Branch names must be descriptive: `type/short-kebab-description`.
   - Types: feat, fix, docs, chore, refactor, test, perf, ci.
   - Examples: `feat/today-timeline`, `fix/timer-reload-drift`.
   - Never use random or generated names.
 - Check the current branch before the first commit of a session. Tools and cloud environments often create branches with generated names (random words or IDs, e.g. `claude/eager-newton-nz06y4`, `codex/a1b2c3`). If yours has one, rename it to a descriptive name with `git branch -m <type>/<description>` before committing.
-  - If the environment requires a prefix such as `claude/`, keep the prefix and make the rest descriptive, e.g. `claude/feat-today-timeline`.
+  - Keep a `claude/` prefix only if the environment rejects a push without it, and put the type after it, e.g. `claude/feat-today-timeline`.
   - Never push a generated branch name. If the environment rejects a push to the renamed branch, stop and report this instead of working around it.
