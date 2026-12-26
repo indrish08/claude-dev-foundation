@@ -8,4 +8,9 @@ if [ -f docs/PROGRESS.md ]; then
 fi
 branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
 [ -n "$branch" ] && echo "Current branch: $branch"
+case "$branch" in
+  main|master|HEAD|'') ;;
+  *) bash .github/scripts/check-names.sh branch "$branch" 2>/dev/null ||
+       echo "This branch name is invalid. Before the first commit, rename it: git branch -m <type>/<short-description> (AGENTS.md)." ;;
+esac
 exit 0

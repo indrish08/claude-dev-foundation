@@ -42,5 +42,5 @@ Git conventions: commits use the owner's identity, Conventional Commits, and des
 - **Lean workers:** every worker gets a short brief naming the exact files and doc sections to read; verification runs on the cheaper `test-runner` agent.
 - **UI review:** every UI batch is screenshot-checked against docs/DESIGN-SYSTEM.md at narrow and wide sizes, light and dark.
 - **Consistency check:** each session ends by comparing PRD.md acceptance criteria with what was built.
-- **Hooks** (.claude/settings.json): show the progress header at session start, block commits and pushes on invalid branch names, and remind to update PROGRESS.md after commits. They need `bash` and `git`.
+- **Hooks** (.claude/settings.json): show the progress header at session start, block Claude from using invalid branch names or PR titles, and remind to update PROGRESS.md after commits. They need `bash` and `git`.
 - **Names check** (.github/workflows/names.yml): fails a pull request with an invalid branch name or title. To block merging, mark it as a required check in the repository settings.

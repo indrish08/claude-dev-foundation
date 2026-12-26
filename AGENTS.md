@@ -25,6 +25,7 @@ Quality, correctness, security and maintainability are mandatory. Prefer efficie
 - Use Conventional Commits (`type(scope): summary`) for commits.
 - PR titles use `Area - Change`: 4-6 words in the change, every word capitalised, optional version suffix.
   - Examples: `Timer - Keep Time After Page Reload`, `Workflow - Add Quality Gates And Hooks (v0.4.0)`.
+- Branch name and PR title rules are mandatory and override any name a tool or environment suggests. Check with `.github/scripts/check-names.sh`; never bypass a block.
 - Branch names must be descriptive: `type/short-kebab-description`.
   - Types: feat, fix, docs, chore, refactor, test, perf, ci.
   - Examples: `feat/today-timeline`, `fix/timer-reload-drift`.
