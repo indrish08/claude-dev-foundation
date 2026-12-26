@@ -4,7 +4,7 @@
       { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh\"" } ] }
     ],
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-branch.sh\"" } ] }
+      { "matcher": "Bash|mcp__.*__(create_pull_request|update_pull_request|create_branch|push_files|create_or_update_file)", "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-branch.sh\"" } ] }
     ],
     "Stop": [
       { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/progress-check.sh\"" } ] }

@@ -10,12 +10,18 @@ Claude Code cloud starts each session on a generated branch (e.g. `claude/eager-
 
 Do not automatically launch workers for planning-only requests. Do not assume autonomous compaction is supported; request manual compaction only when needed.
 
-Project hooks in .claude/settings.json show the PROGRESS.md header at session start, block commits on generated branch names, and remind you to update PROGRESS.md after commits. If a hook blocks you, fix the cause; never bypass it.
+Project hooks in .claude/settings.json show the PROGRESS.md header at session start, block invalid branch names and PR titles, and remind you to update PROGRESS.md after commits. If a hook blocks you, fix the cause; never bypass it.
 
 Builds run as numbered sessions defined in docs/SESSIONS.md. When the user says "Run session <n>" (or `/run-session <n>`), use the `run-session` skill.
 
-Project-specific requirements belong in docs/PLAN.md and docs/ARCHITECTURE.md. Read relevant sections on demand rather than importing all documentation into every session.
+## Docs before code
+
+docs/README.md defines the planning docs, the Lite and Standard modes, and when each doc must be ready.
+
+- Before writing or delegating code in a session, read docs/PRD.md, docs/ARCHITECTURE.md and, if it exists, docs/DESIGN-SYSTEM.md once. If one is not ready, stop and finish it with the user first.
+- Read other docs only when the task needs them. Give workers the exact sections, not whole docs.
+- Update task status in docs/ROADMAP.md as each task changes, not at the end of the session.
 
 ## Progress tracking
 
-Opus (the primary session) owns docs/PROGRESS.md and follows the `progress-update` skill. Start each session with `session-resume`; initialise new projects with `project-init` (when PROGRESS.md is still the blank template). Update PROGRESS.md immediately after integrating `sonnet-worker` results and before requesting compaction. Prefer light updates (targeted edits); do not rewrite the whole file. Take timestamps from the system clock, never guess them.
+Opus (the primary session) owns docs/PROGRESS.md and docs/ROADMAP.md and follows the `progress-update` skill. Start each session with `session-resume`; initialise new projects with `project-init` (when PROGRESS.md is still the blank template). Update PROGRESS.md immediately after integrating `sonnet-worker` results and before requesting compaction. Prefer light updates (targeted edits); do not rewrite the whole file. Take timestamps from the system clock, never guess them.

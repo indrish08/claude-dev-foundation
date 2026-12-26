@@ -4,10 +4,10 @@ description: "Use when updating docs/PROGRESS.md: at session start, after signif
 ---
 1. Only the primary agent runs this; workers report results instead.
 2. Timestamp from the clock: bash `date '+%Y-%m-%d %H:%M %Z'` or PowerShell `Get-Date -Format 'yyyy-MM-dd HH:mm zzz'`. Never guess.
-3. Light update (most triggers): targeted edits of header lines and affected task lines only; never rewrite the whole file.
+3. Light update (most triggers): set the task status in docs/ROADMAP.md, then make targeted edits of the affected lines in docs/PROGRESS.md; never rewrite the whole file.
 4. Full recalculation: at session start/resume, phase transitions, after major verification, or when numbers change materially.
 5. Rules:
-   - Task credit: verified = 1.0, implemented but unverified = 0.5, placeholder/stub/pending = 0.
+   - Task credit from docs/ROADMAP.md: `[x]` = 1.0, `[~]` = 0.5, `[ ]` or `[!]` = 0. Placeholders and stubs stay `[ ]`.
    - Phase % = sum of task credits / tasks in phase.
    - Overall % = sum(weight x phase %) / 100, rounded DOWN to whole percent; show the calculation.
    - Weights must total 100 and include testing/verification.
@@ -16,4 +16,4 @@ description: "Use when updating docs/PROGRESS.md: at session start, after signif
 7. Lower percentages when defects or new requirements appear; note the reason and the previous value.
 8. Never 100% unless every phase is fully verified. Status values: In progress / Blocked / Awaiting manual verification / Complete.
 9. Header Next action must be one specific actionable task.
-10. Keep the file compact: one-line tasks, keep only the latest 5 test/build results, collapse completed phases to one line in task lists.
+10. Keep the file compact: never list tasks in it, and keep only the latest 5 test/build results.
