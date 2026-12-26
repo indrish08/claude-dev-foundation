@@ -20,19 +20,7 @@
 
 Calculation: Phase % = (verified x 1.0 + implemented-only x 0.5) / tasks in phase. Overall = sum(weight x phase %) / 100, rounded down. Placeholder phases; replace via project-init.
 
-## Tasks
-
-### Completed (verified)
-- None yet.
-
-### In progress / implemented, not verified
-- None yet.
-
-### Blocked
-- None yet.
-
-### Pending
-- None yet.
+Task list and status: ROADMAP.md.
 
 ## Implemented vs verified
 

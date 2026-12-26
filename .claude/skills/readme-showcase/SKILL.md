@@ -2,7 +2,7 @@
 name: readme-showcase
 description: "Use whenever creating, rewriting or polishing a README, or preparing a release: produces a clean, informative showcase README with meaningful visuals."
 ---
-1. Read docs/PLAN.md, docs/ARCHITECTURE.md and the actual scripts and config. Describe only what exists; never invent features, numbers or commands.
+1. Read docs/PRD.md, docs/ARCHITECTURE.md and the actual scripts and config. Describe only what exists; never invent features, numbers or commands.
 2. Structure, in this order (skip sections that do not apply):
    - Header, centred: logo or wordmark, name, one-line tagline, badges.
    - Hero visual. For UIs, a screenshot that switches with the GitHub theme via `<picture>` and `prefers-color-scheme`.
