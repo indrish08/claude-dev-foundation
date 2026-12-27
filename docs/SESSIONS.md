@@ -20,6 +20,7 @@ Run session <n> from docs/SESSIONS.md
 1. Run `session-resume`. Read docs/PROGRESS.md first, then the docs CLAUDE.md requires before coding, and only the parts of docs/ROADMAP.md, docs/DECISIONS.md and other docs the current batch needs.
 2. Check the branch. If it has a generated name, do not commit to it or push it; switch to the main branch and create the batch branch.
 3. Set the git identity: `git config user.name "<owner name>"` and `git config user.email "<owner email>"`.
+4. If any batch in the session changes UI, do the mockup stage now (CLAUDE.md): share the mockups for all of them together and wait for approval, or 30 minutes without a reply. No development before that. Save the approved mockups on the first batch branch.
 
 **For each batch**
 1. Create `<type>/bn-<short-name>` from the latest main branch.

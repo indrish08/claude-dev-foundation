@@ -43,6 +43,14 @@ Font: [family and fallback]
 | Input | [text, select] | default, focus, error, disabled |
 | [component] | [variants] | [states] |
 
+## UI toolbox
+
+Pick from the ranked list in [UI-SKILLS.md](UI-SKILLS.md), Tier 1 first.
+
+- **Tier 1 - default:** GSAP, Lenis, anthropics/skills, ui-ux-pro-max, react-bits.
+- **Tier 2 - situational:** only when Tier 1 does not cover the need.
+- **Tier 3 - niche:** only with a stated reason.
+
 ## Screens
 
 - Every screen defines empty, loading, error, filled and long-content states.
