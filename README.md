@@ -1,6 +1,6 @@
 # Dev Foundation
 
-Version: 0.5.0
+Version: 0.6.0
 
 A technology-neutral GitHub template for efficient AI-assisted development.
 
@@ -19,6 +19,7 @@ The repository is the source of truth. Every session rebuilds its state from the
 | Requirements, scope, acceptance criteria | docs/PRD.md |
 | Stack, data model, layout, principles and gates | docs/ARCHITECTURE.md |
 | Design system for UI projects | docs/DESIGN-SYSTEM.md |
+| Ranked UI skills and libraries | [docs/UI-SKILLS.md](docs/UI-SKILLS.md) |
 | Phases, batches, task status | docs/ROADMAP.md |
 | Test strategy, definition of done | docs/TESTING.md |
 | Auth, secrets, vulnerability checklist | docs/SECURITY.md |

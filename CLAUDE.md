@@ -19,6 +19,9 @@ Builds run as numbered sessions defined in docs/SESSIONS.md. When the user says 
 docs/README.md defines the planning docs, the Lite and Standard modes, and when each doc must be ready.
 
 - Before writing or delegating code in a session, read docs/PRD.md, docs/ARCHITECTURE.md and, if it exists, docs/DESIGN-SYSTEM.md once. If one is not ready, stop and finish it with the user first.
+- Before UI work, read docs/DESIGN-SYSTEM.md (if it exists) and docs/UI-SKILLS.md, then state which tools you chose and why. Do not use a UI library outside that list without asking the user.
+- Mockups are the first stage of UI work: at session start, make mockups of the new or changed screens for all of the session's UI batches, share them together in the chat and ask for one approval before development. Ask again mid-session only if a screen must differ from its approved mockup. Save approved mockups in docs/design/.
+- Mockups with no reply 30 minutes after sharing count as approved. Set a 30-minute scheduled message or wakeup when sharing them; if none is available, wait for the user. Any reply cancels the timer: apply requested changes, share again and restart it. Record auto-approvals in docs/DECISIONS.md. This covers mockups only, never commits, pushes, merges or deploys.
 - Read other docs only when the task needs them. Give workers the exact sections, not whole docs.
 - Update task status in docs/ROADMAP.md as each task changes, not at the end of the session.
 

@@ -26,6 +26,8 @@ In Lite, also delete the sections marked "(Standard)" in the docs you keep.
 
 Working files, not planning docs: DECISIONS.md (why), SESSIONS.md (build sessions), PROGRESS.md (percentages, evidence, blockers).
 
+Reference for UI work: [UI-SKILLS.md](UI-SKILLS.md) (ranked tools); delete if no UI.
+
 ## Move from Lite to Standard
 
 1. Restore the deleted docs and sections from the project's first commit (`git show <commit>:docs/SECURITY.md`) or from the template repository.
