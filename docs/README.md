@@ -20,7 +20,7 @@ Record it on the Mode line in PRD.md.
 | 5 | ROADMAP.md | Build order and task status | before the first batch | before the first batch |
 | 6 | TESTING.md | What proves it works | delete | before the first batch |
 | 7 | SECURITY.md | What keeps it safe | delete | before the first batch |
-| 8 | DEPLOYMENT.md | How it ships | delete | before the first deploy |
+| 8 | DEPLOYMENT.md | How it ships | delete | Environment variables table in B1; rest before the first deploy |
 
 In Lite, also delete the sections marked "(Standard)" in the docs you keep.
 

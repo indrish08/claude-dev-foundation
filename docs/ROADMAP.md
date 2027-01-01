@@ -28,5 +28,5 @@ Milestone: [what works when this phase is done]
 
 Milestone: [released version, and where]
 
-- [ ] Final verification
+- [ ] Final verification (`launch-check`)
 - [ ] Showcase README (`readme-showcase`)

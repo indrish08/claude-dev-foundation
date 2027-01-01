@@ -39,3 +39,5 @@ Check the relevant items in every batch; write "n/a" with a reason for items tha
 - [ ] Errors and logs reveal no secrets, personal data or stack traces
 - [ ] Dependencies: lockfile committed; audit has no unresolved high-severity issues
 - [ ] HTTPS, security headers and restrictive CORS in production
+- [ ] Webhooks: signatures are verified before processing; repeated deliveries are handled once
+- [ ] Duplicate requests: payments and other non-repeatable actions use an idempotency key or unique constraint

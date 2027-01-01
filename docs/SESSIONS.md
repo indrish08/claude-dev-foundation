@@ -34,6 +34,8 @@ Run session <n> from docs/SESSIONS.md
 
 **End of session: consistency check.** One sonnet-worker compares the docs/PRD.md acceptance criteria for this session's batches with what was built and returns deviations only. Each deviation is either scheduled as a task in the next batch or recorded with a reason in docs/DECISIONS.md, never left only in Known issues.
 
+**Release batch:** run `launch-check` before release or deploy; its findings become tasks in docs/ROADMAP.md.
+
 **Stop early** if a batch still fails after 2 fix rounds, a blocker needs the user's decision, or usage or context runs low. Commit, push and record the exact state in docs/PROGRESS.md first.
 
 **Never** fake results for checks the environment cannot run; record them as blockers in docs/PROGRESS.md.

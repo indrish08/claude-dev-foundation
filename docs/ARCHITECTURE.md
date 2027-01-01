@@ -50,6 +50,14 @@ Trace one typical action, e.g. "create project":
 
 Schema changes: [migration tool and rule]
 
+## External services (Standard)
+
+| Service | Purpose | Auth | Timeout and retry | When it fails |
+|---|---|---|---|---|
+| [service or none] | [purpose] | [method] | [timeout, retry rule] | [what the user sees and what happens] |
+
+Retry only operations that are safe to repeat. Credentials stay server-side; variable names are in DEPLOYMENT.md.
+
 ## Layout
 
 [shallow folder tree with one line per folder]
