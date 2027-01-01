@@ -11,6 +11,7 @@
 ## Environment variables
 
 Names only, never values. Keep `.env.example` in step with this table.
+Standard: this table is due in B1, the rest of this doc before the first deploy.
 
 | Name | Purpose | Secret | Environments |
 |---|---|---|---|
@@ -18,7 +19,7 @@ Names only, never values. Keep `.env.example` in step with this table.
 
 ## Deploy steps
 
-1. Checks pass on the commit being deployed (TESTING.md).
+1. Checks pass on the commit being deployed (TESTING.md). For the first production deploy or a release, `launch-check` also gives READY or READY WITH WARNINGS.
 2. Back up data: [command, or n/a]
 3. Run migrations: [command, or n/a]
 4. Deploy: [command or trigger]
